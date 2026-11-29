@@ -60,7 +60,28 @@ IDs: Lasna 5318007, Base Sepolia 84532):
 | `test_executeSplitRejectsWrongSender` | Splitter reverts when the injected callback sender is not PaydayReactive. |
 | `test_moveToSavingsRejectsNonSplitter` | Vault reverts `moveToSavings` for any caller but the splitter. |
 
-## Phase 2 — checklist (not started)
+## Phase 2 — deployment + live loop (done, 29 Nov 2026)
+
+Executed with one confirmed change of plan: the origin/destination chain is **Ethereum
+Sepolia** instead of Base Sepolia (that is where the deployer's testnet ETH was; the
+contracts are chain-agnostic, so only deploy configuration changed).
+
+- Deployer funded: 0.05 Sepolia ETH → official Reactive faucet → **5.25 lREACT**.
+- Deployed: TestUSD `0x4A0530773C6eCa1Cc74b04a90180BaE1C11Fa6Da`, SavingsVault
+  `0xC830e6c0e97EFB603327c18655a9468197D4030F`, PaydayVault
+  `0xd92c0995a26c78AF9d6a4099A17F41735249F1Bd`, SavingsSplitter
+  `0xAfd91dE2f3fB8c428572A179b8c99f70E486f718` (all Ethereum Sepolia, callback proxy
+  `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`); PaydayReactive
+  `0x126AF9585953004cbB9c5a0B37FC5616DD5F3B43` on Lasna, funded with 4.5 lREACT.
+- **Full loop executed live:** deposits of 50 / 1,000 / 1,000 tUSD under the rule
+  "20% over 100 tUSD, 1 h cooldown" produced exactly one callback
+  (`0x1379f00b4256ea2bce0c5b99d62d825ad70a92f7de7478690d41aedab3f4a87f`), moving exactly
+  **180 tUSD** into the SavingsVault ~12 s after the deposit block. Below-threshold and
+  in-cooldown deposits were seen on Lasna and correctly ignored.
+- Full transaction list: README §"Live deployment". Remaining: demo video + DoraHacks
+  submission (checklist items 4–5 below).
+
+## Phase 2 — original checklist (kept for reference)
 
 Deadline: **submission by Fri 5 Dec 2026, 20:00 UTC** (internal freeze 4 Dec 20:00 WIB).
 User-hands items are flagged in `../BRIEF.md` §"USER HANDS NEEDED" (DoraHacks account/join;
